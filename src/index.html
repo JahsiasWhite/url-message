@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>URL Message</title>
+    <link rel="icon" href="./favicon.ico" />
+    <style>
+      :root {
+        --bg: #f9f9fb;
+        --text: #222;
+        --input-bg: #fff;
+        --border: #ccc;
+        --button-bg: #3b82f6;
+        --button-hover: #2563eb;
+        --link-bg: #e0f2fe;
+        --link-text: #0369a1;
+        --toast-bg: #d1fae5;
+        --toast-text: #065f46;
+        --upload-bg: #e0e7ff;
+        --upload-text: #1e3a8a;
+        --upload-hover: #c7d2fe;
+        --file-name: #555;
+      }
+      body.dark {
+        --bg: #0e0e0e;
+        --text: #e1e1e1;
+        --input-bg: #1a1a1a;
+        --border: #444;
+        --button-bg: #444;
+        --button-hover: #666;
+        --link-bg: #111;
+        --link-text: #4cc9f0;
+        --toast-bg: #333;
+        --toast-text: #8fffbd;
+        --upload-bg: #222;
+        --upload-text: #eee;
+        --upload-hover: #333;
+        --file-name: #999;
+      }
+      body {
+        font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto,
+          sans-serif;
+        background: var(--bg);
+        color: var(--text);
+        margin: 0;
+        padding: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        height: 100vh;
+        flex-direction: column;
+        text-align: center;
+      }
+      .theme-toggle {
+        position: fixed;
+        top: 1rem;
+        right: 1rem;
+        background: var(--button-bg);
+        color: white;
+        border: none;
+        border-radius: 20px;
+        padding: 8px 14px;
+        font-size: 0.9rem;
+        cursor: pointer;
+      }
+      textarea {
+        width: 90%;
+        max-width: 600px;
+        min-height: 100px;
+        padding: 12px;
+        font-size: 1.2rem;
+        background: var(--input-bg);
+        color: var(--text);
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        margin-bottom: 12px;
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+        resize: none;
+      }
+      input[type='file'] {
+        display: none;
+      }
+      .custom-upload {
+        margin-bottom: 12px;
+      }
+      .custom-upload span {
+        display: inline-block;
+        background: var(--upload-bg);
+        color: var(--upload-text);
+        padding: 8px 16px;
+        border-radius: 20px;
+        cursor: pointer;
+        transition: background 0.2s;
+        font-size: 0.95rem;
+        border: 1px solid var(--border);
+      }
+      .custom-upload span:hover {
+        background: var(--upload-hover);
+      }
+      .file-name {
+        font-size: 0.9rem;
+        color: var(--file-name);
+        margin-top: 4px;
+      }
+      button {
+        padding: 10px 22px;
+        font-size: 1rem;
+        border: none;
+        border-radius: 6px;
+        background: var(--button-bg);
+        color: white;
+        cursor: pointer;
+        margin-bottom: 12px;
+        transition: background 0.2s, transform 0.2s;
+      }
+      button:hover {
+        background: var(--button-hover);
+        transform: scale(1.02);
+      }
+      .image-preview {
+        max-width: 90%;
+        border-radius: 10px;
+        margin-top: 12px;
+        display: block;
+        margin-left: auto;
+        margin-right: auto;
+        margin-bottom: 2%;
+      }
+      .message {
+        white-space: pre-wrap;
+        font-size: 1.25rem;
+        margin: 20px;
+      }
+      .link-output-container {
+        display: flex;
+        justify-content: center;
+      }
+      .link-output {
+        background: var(--link-bg);
+        color: var(--link-text);
+        padding: 10px;
+        border-radius: 8px;
+        margin-top: 12px;
+        word-break: break-word;
+        font-size: 0.95rem;
+        max-width: 90%;
+        max-height: 160px;
+        overflow: auto;
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+        display: none;
+      }
+      .link-output a {
+        color: var(--link-text);
+        text-decoration: underline;
+        word-break: break-word;
+      }
+      .toast {
+        position: fixed;
+        bottom: 24px;
+        background: var(--toast-bg);
+        color: var(--toast-text);
+        padding: 10px 20px;
+        border-radius: 12px;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        opacity: 0;
+        transition: opacity 0.3s ease;
+      }
+      .toast.visible {
+        opacity: 1;
+      }
+      #viewMessage {
+        margin-top: 5%;
+      }
+    </style>
+  </head>
+  <body>
+    <button class="theme-toggle" id="themeToggle">Toggle Theme</button>
+    <div id="createView">
+      <h1>Send a message from the URL</h1>
+      <textarea
+        id="messageInput"
+        placeholder="Write your message..."
+      ></textarea>
+      <div class="custom-upload">
+        <label for="imageUpload"><span>Select an image</span></label>
+        <input type="file" id="imageUpload" accept="image/*" />
+        <div class="file-name" id="fileNameDisplay"></div>
+      </div>
+      <div>
+        <button id="generateBtn">Generate Message Link</button>
+      </div>
+      <div class="link-output-container">
+        <div class="link-output" id="linkOutput"></div>
+      </div>
+    </div>
+    <div id="viewMessage" style="display: none">
+      <h1>📬 Message</h1>
+      <div class="message" id="messageDisplay"></div>
+      <img id="imageDisplay" class="image-preview" />
+    </div>
+    <div class="toast" id="toast">✅ Link copied to clipboard</div>
+    <script>
+      const messageInput = document.getElementById('messageInput');
+      const generateBtn = document.getElementById('generateBtn');
+      const linkOutput = document.getElementById('linkOutput');
+      const imageUpload = document.getElementById('imageUpload');
+      const fileNameDisplay = document.getElementById('fileNameDisplay');
+      const createView = document.getElementById('createView');
+      const viewMessage = document.getElementById('viewMessage');
+      const messageDisplay = document.getElementById('messageDisplay');
+      const imageDisplay = document.getElementById('imageDisplay');
+      const toast = document.getElementById('toast');
+      const themeToggle = document.getElementById('themeToggle');
+
+      if (window.location.hash) {
+        try {
+          const raw = window.location.hash.slice(1);
+          const decoded = JSON.parse(atob(raw));
+          createView.style.display = 'none';
+          viewMessage.style.display = 'block';
+          messageDisplay.textContent = decoded.message || '';
+          if (decoded.image) {
+            imageDisplay.src = decoded.image;
+            imageDisplay.style.display = 'block';
+          } else {
+            imageDisplay.style.display = 'none';
+          }
+        } catch (e) {
+          messageDisplay.textContent = '❌ Invalid message link.';
+        }
+      }
+
+      imageUpload.addEventListener('change', () => {
+        const file = imageUpload.files[0];
+        fileNameDisplay.textContent = file ? file.name : '';
+      });
+
+      generateBtn.onclick = async () => {
+        const message = messageInput.value.trim();
+        if (!message) return;
+
+        let image = null;
+        if (imageUpload.files[0]) {
+          image = await toBase64(imageUpload.files[0]);
+        }
+
+        const payload = btoa(JSON.stringify({ message, image }));
+        const url = `${location.origin}${location.pathname}#${payload}`;
+
+        linkOutput.style.display = 'block';
+        linkOutput.innerHTML = `<a href="${url}" target="_blank">${url}</a>`;
+        navigator.clipboard.writeText(url);
+        showToast();
+      };
+
+      function toBase64(file) {
+        return new Promise((resolve, reject) => {
+          const reader = new FileReader();
+          reader.onload = () => resolve(reader.result);
+          reader.onerror = reject;
+          reader.readAsDataURL(file);
+        });
+      }
+
+      function showToast() {
+        toast.classList.add('visible');
+        setTimeout(() => {
+          toast.classList.remove('visible');
+        }, 2000);
+      }
+
+      themeToggle.addEventListener('click', () => {
+        document.body.classList.toggle('dark');
+        localStorage.setItem(
+          'theme',
+          document.body.classList.contains('dark') ? 'dark' : 'light'
+        );
+      });
+
+      if (localStorage.getItem('theme') === 'dark') {
+        document.body.classList.add('dark');
+      }
+    </script>
+  </body>
+</html>
