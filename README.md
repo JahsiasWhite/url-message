@@ -5,7 +5,7 @@ Send simple messages — with optional images — using just a URL
 **Try at:** [urlmessage.link](https://urlmessage.link)
 
 <div align="center">
-  <img src="example.png" alt="Website Screenshot" width="600"/>
+  <img src="example.png" alt="Website Screenshot" />
 </div>
 
 ---
