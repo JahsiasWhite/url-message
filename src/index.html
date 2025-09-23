@@ -119,6 +119,7 @@
         transform: scale(1.02);
       }
       .image-preview {
+        max-height: 60vh;
         max-width: 90%;
         border-radius: 10px;
         margin-top: 12px;
@@ -190,8 +191,8 @@
         <input type="file" id="imageUpload" accept="image/*" />
         <div class="file-name" id="fileNameDisplay"></div>
         <p class="upload-warning">
-          ⚠️ Try to keep images under <strong>1MB</strong> — large messages
-          cannot generate a valid link
+          ⚠️ Try to keep images under <strong>1MB</strong> — large messages wont
+          generate a valid link
         </p>
       </div>
       <div>
@@ -243,13 +244,13 @@
       });
 
       generateBtn.onclick = async () => {
-        const message = messageInput.value.trim();
-        if (!message) return;
-
         let image = null;
         if (imageUpload.files[0]) {
           image = await toBase64(imageUpload.files[0]);
         }
+
+        const message = messageInput.value.trim();
+        if (!message && !image) return;
 
         const payload = btoa(JSON.stringify({ message, image }));
         const url = `${location.origin}${location.pathname}#${payload}`;
