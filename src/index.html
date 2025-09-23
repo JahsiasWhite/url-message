@@ -166,6 +166,9 @@
         opacity: 0;
         transition: opacity 0.3s ease;
       }
+      .upload-warning {
+        font-size: 0.85em;
+      }
       .toast.visible {
         opacity: 1;
       }
@@ -186,6 +189,10 @@
         <label for="imageUpload"><span>Select an image</span></label>
         <input type="file" id="imageUpload" accept="image/*" />
         <div class="file-name" id="fileNameDisplay"></div>
+        <p class="upload-warning">
+          ⚠️ Try to keep images under <strong>1MB</strong> — large messages
+          cannot generate a valid link
+        </p>
       </div>
       <div>
         <button id="generateBtn">Generate Message Link</button>
@@ -195,7 +202,6 @@
       </div>
     </div>
     <div id="viewMessage" style="display: none">
-      <h1>📬 Message</h1>
       <div class="message" id="messageDisplay"></div>
       <img id="imageDisplay" class="image-preview" />
     </div>
