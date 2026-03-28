@@ -1,10 +1,27 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>URL Message</title>
-    <link rel="icon" href="./favicon.ico" />
+    <title>URL Message — Share via Link</title>
+    <meta
+      name="description"
+      content="Encode a message or image into a shareable URL. Free to use, no account required."
+    />
+    <meta name="robots" content="index, follow" />
+    <meta property="og:title" content="URL Message" />
+    <meta
+      property="og:description"
+      content="Encode a message or image into a shareable URL. Free to use, no account required."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="URL Message" />
+    <meta
+      name="twitter:description"
+      content="Encode a message or image into a shareable URL. Free to use, no account required."
+    />
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
     <style>
       :root {
         --bg: #f9f9fb;
@@ -39,8 +56,8 @@
         --file-name: #999;
       }
       body {
-        font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto,
-          sans-serif;
+        font-family:
+          -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
         background: var(--bg);
         color: var(--text);
         margin: 0;
@@ -112,7 +129,9 @@
         color: white;
         cursor: pointer;
         margin-bottom: 12px;
-        transition: background 0.2s, transform 0.2s;
+        transition:
+          background 0.2s,
+          transform 0.2s;
       }
       button:hover {
         background: var(--button-hover);
@@ -281,7 +300,7 @@
         document.body.classList.toggle('dark');
         localStorage.setItem(
           'theme',
-          document.body.classList.contains('dark') ? 'dark' : 'light'
+          document.body.classList.contains('dark') ? 'dark' : 'light',
         );
       });
 
